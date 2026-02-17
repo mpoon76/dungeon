@@ -8,10 +8,15 @@ from dungeon.llm.base import LLMProvider
 
 
 class OpenAIProvider(LLMProvider):
-    def __init__(self, model: str, api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        model: str,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ) -> None:
         self.model = model
         resolved_api_key = api_key or os.getenv("OPENAI_API_KEY")
-        self.client = OpenAI(api_key=resolved_api_key)
+        self.client = OpenAI(api_key=resolved_api_key, base_url=base_url)
 
     def generate(
         self,
